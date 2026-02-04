@@ -1,0 +1,16 @@
+# Ignore dependency directories
+node_modules/
+venv/
+
+# Ignore build artifacts
+dist/
+build/
+
+# Ignore OS / editor files
+.DS_Store
+.idea/
+*.swp
+
+# Ignore env/secrets
+.env
+*.key
