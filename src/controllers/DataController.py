@@ -28,7 +28,7 @@ class DataController(BaseController):
         while os.path.exists(os.path.join(project_path, unique_filename)):
             random_key=self.generate_random_string(12)
             unique_filename = f"{random_key}_{cleaned_filename}"
-        return os.path.join(project_path, unique_filename)
+        return unique_filename, os.path.join(project_path, unique_filename)
     
     def clean_filename(self,filename:str):
         # remove any special characters, except underscore and .
