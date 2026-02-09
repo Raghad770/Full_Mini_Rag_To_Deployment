@@ -1,7 +1,7 @@
 import os
 import re
 from .BaseController import BaseController
-from models import ResponseSignal
+from models.enums import ResponseSignal
 from fastapi import UploadFile
 from .ProjectController import ProjectController
 

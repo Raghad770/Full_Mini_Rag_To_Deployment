@@ -2,7 +2,7 @@ from .BaseController import BaseController
 from .ProjectController import ProjectController
 from langchain.document_loaders import PyMuPDFLoader, TextLoader
 from langchain.text_splitter import RecursiveCharacterTextSplitter
-from models import ProcessingEnum
+from models.enums import ProcessingEnum
 import os 
 class ProcessController(BaseController):
     def __init__(self, project_id:str):
