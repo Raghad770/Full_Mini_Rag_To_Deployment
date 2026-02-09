@@ -17,10 +17,10 @@ class Project(BaseModel):
         arbitrary_types_allowed = True
     
     @classmethod
-    async def get_indexes(cls):
+    def get_indexes(cls):
         return[{
-            "key":[(project_id,1)]
-            ,"name":project_id_index_1
+            "key":[("project_id",1)]
+            ,"name":"project_id_index_1"
             ,"unique":True
 
         }]

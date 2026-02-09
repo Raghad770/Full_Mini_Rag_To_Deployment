@@ -17,14 +17,15 @@ class ChunkModel(BaseDataModel):
 
     async def init_collection(self):
         all_collections = await self.db_client.list_collection_names()
-        if DataBaseEnum.COLLECTION_CHUNK_NAME.value not in all_collections:
+        if DataBaseEnum.Collection_Data_Chuncks_Name.value not in all_collections:
                 self.collection = self.db_client[DataBaseEnum.Collection_Data_Chuncks_Name.value]
                 indexes = DataChunk.get_indexes()
+               
                 for index in indexes:
                     await self.collection.create_index(
                         index["key"],
-                        index["name"],
-                        index["unique"]
+                        name=index["name"],
+                        unique=index["unique"]
                     )
 
     async def create_chunk(self, chunk: DataChunk):  

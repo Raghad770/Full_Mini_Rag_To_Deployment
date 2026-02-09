@@ -21,10 +21,10 @@ class ProjectModel(BaseDataModel):
                 indexes = Project.get_indexes()
                 for index in indexes:
                     await self.collection.create_index(
-                        index["key"],
-                        index["name"],
-                        index["unique"]
-                    )
+                    index["key"],
+                    index["name"],
+                    index["unique"]
+                )
 
     async def create_project(self, project: Project):  
         result = await self.collection.insert_one(project.dict())

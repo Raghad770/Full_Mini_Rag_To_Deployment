@@ -20,7 +20,8 @@ async def upload_data(request: Request, project_id: str, file: UploadFile,
                       app_settings: settings = Depends(get_settings)):
     
     mongodb_client = request.app.state.mongodb_client
-    project_model = ProjectModel(db_client=mongodb_client)
+    project_model = await ProjectModel.create_instance(db_client=mongodb_client)
+
     project = await project_model.get_project_or_create_one(project_id=project_id)
     # project.id = project.i
 
@@ -58,9 +59,9 @@ async def process_data(request: Request, project_id: str, request_data: ProcessR
 
 
     db_client = request.app.state.mongodb_client
-    chunk_model = ChunkModel(db_client=db_client)
+    chunk_model = await ChunkModel.create_instance(db_client=db_client)
 
-    project_model = ProjectModel(db_client=db_client)
+    project_model = await ProjectModel.create_instance(db_client=db_client)
     project = await project_model.get_project_or_create_one(project_id=project_id)
 
     Process_Controller = ProcessController(project_id = project_id)
@@ -93,7 +94,7 @@ async def process_data(request: Request, project_id: str, request_data: ProcessR
     ]
     if do_reset == 1:
         await chunk_model.delete_chunks_by_project_id(project_id = str(project.id))
-        
+
     no_records = await chunk_model.insert_many_chunks(file_chunks_records)
 
     if chuncks is None or len(chuncks) == 0:
