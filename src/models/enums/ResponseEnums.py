@@ -7,4 +7,6 @@ class ResponseSignal(Enum):
     FILE_UPLOAD_SUCCESS = "file_upload_success"
     FILE_UPLOAD_FAILED = "file_upload_failed"
     FILE_PROCESSING_FAILED = "file_processing_failed"
-    FILE_PROCESSING_SUCCESS = "file_processing_successfully"    
+    FILE_PROCESSING_SUCCESS = "file_processing_successfully"  
+    NO_FILES_ERROR="not found files"
+    FILE_ID_ERROR ="no_file_found_with_this_asset_id"

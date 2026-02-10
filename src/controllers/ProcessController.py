@@ -21,20 +21,22 @@ class ProcessController(BaseController):
             self.project_path,
             file_id
         )
-        print("=============file_ext======================", file_ext)
-        print("=============ProcessingEnum======================", ProcessingEnum.TXT.value)
-
+        if not os.path.exists(file_path):
+            return None
         if file_ext == ProcessingEnum.PDF.value:
             return PyMuPDFLoader(file_path)
         elif file_ext == ProcessingEnum.TXT.value:
             return TextLoader(file_path)
         else:
             raise ValueError("Unsupported file type")
+        
 
     def get_file_content(self, file_id:str):
         loader = self.get_file_loader(file_id)
-        return loader.load()
-    
+        if loader:
+            return loader.load()
+        return None
+
     def process_file_content(self, file_id:str,file_content:list,chunck_size:int,overlap_size:int):
         # content = self.get_file_content(file_id)
         text_splitter = RecursiveCharacterTextSplitter(chunk_size=chunck_size, chunk_overlap=overlap_size, length_function=len)
