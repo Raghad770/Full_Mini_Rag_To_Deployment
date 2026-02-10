@@ -54,4 +54,6 @@ $ sudo docker compose up -d
 $ uvicorn main:app --reload --host 0.0.0.0 --port 5000
 ```
 
-# create assets collection to save the files info from uploading endpoint then access and process in process endpoint
+## Data scheme for projects->chuncks->assets collections 
+
+![Data Model Diagram](./assets/compined_project_chuncks_asset_collections.png)
