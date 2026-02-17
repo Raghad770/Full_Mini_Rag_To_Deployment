@@ -57,3 +57,9 @@ $ uvicorn main:app --reload --host 0.0.0.0 --port 5000
 ## Data scheme for projects->chuncks->assets collections 
 
 ![Data Model Diagram](./assets/compined_project_chuncks_asset_collections.png)
+
+### project steps
+data parsing [ data uploading, data processing, data chuncking]
+### indexing 
+to convert chuncks to vectors and store in vector db 
+### build LLM Factory to handle diff model providers [openai, cohere, ollama,....]

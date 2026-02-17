@@ -12,6 +12,23 @@ class settings(BaseSettings):
     MONGODB_URL:str
     MONGODB_DATABASE:str
 
+    # mandatory
+    GENERATION_BACKEND:str
+    EMBEDDING_BACKEND :str
+
+    OPENAI_API_KEY:str
+    OPEN_AI_URL:str
+    COHERE_API_KEY:str
+
+    GENERATION_MODEL_ID:str = None
+    EMBEDDING_MODEL_ID:str= None
+    EMBEDDING_MODEL_SIZE:int= None
+
+    INPUT_DEFAULT_MAX_CHARACTERS:int= None
+    GENERATION_DAFAULT_MAX_TOKENS:int= None
+    GENERATION_DEFAULT_TEMPERATURE:float= None
+
+# "class Config: env_file = ".env" = "Load my values from .env file" magic! 
     class Config:
         env_file = ".env"
 
