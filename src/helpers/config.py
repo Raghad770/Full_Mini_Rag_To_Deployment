@@ -28,6 +28,12 @@ class settings(BaseSettings):
     GENERATION_DAFAULT_MAX_TOKENS:int= None
     GENERATION_DEFAULT_TEMPERATURE:float= None
 
+
+    # ========================= Vector DB Config =========================
+    VECTOR_DB_BACKEND:str
+    VECTOR_DB_PATH:str
+    VECTOR_DB_DISTANCE_METHOD:str
+
 # "class Config: env_file = ".env" = "Load my values from .env file" magic! 
     class Config:
         env_file = ".env"
